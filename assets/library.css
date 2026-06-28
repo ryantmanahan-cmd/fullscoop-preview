@@ -1,0 +1,197 @@
+/* ============================================================================
+   library-proto.html — standalone. House tokens only (flashlight.css :root).
+   The shelf: sections = stacked planks; topics = cloth-bound books you scroll.
+   Open a topic -> a two-page book spread, videos as facing pages, real flip.
+   No partisan color anywhere on a spine or page. Lean = position + label only.
+   ========================================================================== */
+
+/* wood tokens — warm neutrals only, the one set of literal hexes (auditable here,
+   never derived from --lean-*). Slate/putty/teal-board covers stay non-partisan. */
+:root{
+  --shelf-wood-1:#cfc7b6; --shelf-wood-2:#bdb39e; --shelf-wood-3:#a89d85;
+}
+
+.library{max-width:1080px;margin:0 auto;padding:10px 22px 18px}
+.lib-intro{padding:34px 0 20px;border-bottom:1.5px solid var(--ink)}
+.lib-intro .kicker{margin-bottom:8px}
+.lib-intro h1{font-size:2.4rem;line-height:1.12;margin:.05em 0 .2em}
+.lib-intro .dek{max-width:640px}
+.lib-intro .meta{font-family:var(--sans);font-size:.82rem;color:var(--mut);margin-top:16px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.lib-intro .meta strong{color:var(--ink)}
+.lib-intro .meta .sep{width:.5px;height:13px;background:var(--line2)}
+
+/* ---- one shelf per section, scroll down to browse ---- */
+.shelf-row{margin:26px 0 6px}
+.shelf-head{display:flex;align-items:baseline;gap:12px;padding:0 4px 9px}
+.shelf-head .s-name{font-family:var(--sans);font-weight:600;font-size:.8rem;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.shelf-head .s-count{font-family:var(--sans);font-size:.72rem;color:var(--mut)}
+
+/* the plank: books rest ON it. Wood = warm neutrals only (no partisan hue). */
+.plank{position:relative;display:flex;align-items:flex-end;gap:14px;
+  padding:30px 26px 0;min-height:252px;overflow:visible}
+.plank::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;border-radius:2px;
+  background:
+    linear-gradient(180deg,var(--shelf-wood-1) 0%,var(--shelf-wood-2) 40%,var(--shelf-wood-3) 100%),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px);
+  background-blend-mode:multiply;
+  box-shadow:0 10px 16px -10px rgba(40,34,24,.5), inset 0 1px 0 rgba(255,255,255,.35);}
+
+/* ---- the book: cloth + board spine, NON-PARTISAN tones ---- */
+.book{position:relative;flex:0 0 auto;width:106px;height:238px;
+  display:flex;text-decoration:none;border:0;padding:0;background:none;cursor:pointer;
+  transform-origin:50% 100%;transform:rotate(var(--tilt,-3deg));
+  transition:transform .3s cubic-bezier(.2,.7,.3,1);will-change:transform;z-index:1}
+.book:nth-child(even){--tilt:2.5deg}
+.book:nth-child(3n){--tilt:-1.5deg}
+.book:nth-child(5n){--tilt:1.5deg}
+
+/* per-book cover palette — ALL neutral/house, none from the lean set */
+.book{--cloth:var(--panel);--board:var(--line2);--ink-spine:var(--ink)}
+.book.c-linen {--cloth:#efe9dc;--board:#d8cfbb}
+.book.c-slate {--cloth:#dfe1df;--board:#b9bdb8;--ink-spine:#23282a}
+.book.c-putty {--cloth:#ece6da;--board:#cdc3ad}
+.book.c-board {--cloth:#cfd6d4;--board:#a9b4b1;--ink-spine:#1f2b2c}
+.book.c-teal  {--cloth:#cdd9d8;--board:#9bb1b0;--ink-spine:var(--accent-ink)}
+
+.spine{position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  width:100%;height:100%;padding:16px 12px;border-radius:2px 5px 5px 2px;overflow:hidden;
+  color:var(--ink-spine);text-align:left;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px),
+    linear-gradient(100deg,
+      color-mix(in srgb,var(--cloth) 80%,#fff) 0%,
+      var(--cloth) 22%,
+      var(--cloth) 78%,
+      color-mix(in srgb,var(--cloth) 78%,#000) 100%);
+  box-shadow:
+    inset 7px 0 7px -7px rgba(255,255,255,.6),
+    inset -6px 0 8px -6px rgba(40,30,16,.28),
+    1px 2px 0 rgba(40,34,24,.10);}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:9px;
+  background:var(--board);opacity:.85}
+.spine::before{top:0;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.spine::after{bottom:0;box-shadow:inset 0 1px 0 rgba(0,0,0,.12)}
+
+.spine .b-kicker{position:relative;z-index:1;font-family:var(--sans);font-size:.58rem;
+  font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.spine .b-name{position:relative;z-index:1;font-family:var(--serif);font-weight:600;
+  font-size:.96rem;line-height:1.16;writing-mode:vertical-rl;text-orientation:mixed;
+  margin:7px 0;flex:1 1 auto;overflow:hidden}
+.spine .b-count{position:relative;z-index:1;font-family:var(--sans);font-size:.62rem;
+  font-weight:600;letter-spacing:.03em;color:var(--accent)}
+
+/* lift on hover / focus — transform only, no reflow */
+.book:hover,.book:focus-visible{transform:rotate(0deg) translateY(-12px);z-index:5;outline:none}
+.book:hover .spine,.book:focus-visible .spine{
+  box-shadow:inset 7px 0 7px -7px rgba(255,255,255,.6),
+    inset -6px 0 8px -6px rgba(40,30,16,.28),
+    0 14px 26px -12px rgba(33,71,75,.5)}
+.book:hover .b-name,.book:focus-visible .b-name{writing-mode:horizontal-tb;font-size:1.02rem}
+.book:focus-visible .spine{outline:2px solid var(--accent);outline-offset:3px}
+
+/* coming-soon: an honest empty slot — still non-partisan */
+.book.soon{cursor:default;opacity:.66}
+.book.soon .spine{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.book.soon .b-count{color:var(--mut)}
+.book.soon:hover,.book.soon:focus-visible{transform:rotate(0deg) translateY(-6px)}
+
+/* a finite library: the last shelf closes with a rule, not a load-more sentinel */
+.library-end{font-family:var(--sans);font-size:.78rem;color:var(--faint);
+  text-align:center;border-top:.5px solid var(--line2);margin-top:30px;padding-top:16px}
+
+/* ============================================================================
+   THE OPEN BOOK — spread + spine-hinged page-turn. Tokens only; transform-only.
+   ========================================================================== */
+.book-open{position:fixed;inset:0;z-index:40;display:none;place-items:center;
+  background:rgba(26,23,20,.40);padding:24px}
+.book-open.open{display:grid}
+.spread-wrap{position:relative;width:min(960px,94vw)}
+.spread-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 12px;flex-wrap:wrap}
+.spread-title{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--paper);opacity:.92}
+.book-close{font-family:var(--sans);font-size:.82rem;background:rgba(255,255,255,.1);
+  border:.5px solid rgba(255,255,255,.4);color:var(--paper);cursor:pointer;
+  border-radius:6px;padding:6px 13px}
+.book-close:hover{background:rgba(255,255,255,.2)}
+.book-close:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+
+.spread-sort{display:inline-flex;gap:0;font-family:var(--sans);font-size:.76rem;
+  border:.5px solid var(--line2);border-radius:7px;overflow:hidden;background:var(--panel)}
+.spread-sort button{border:0;border-right:.5px solid var(--line);background:var(--panel);
+  color:var(--mut);padding:6px 13px;cursor:pointer}
+.spread-sort button:last-child{border-right:0}
+.spread-sort button[aria-checked="true"]{background:var(--accent);color:var(--paper)}
+.spread-sort button:focus-visible{outline:2px solid var(--paper);outline-offset:-2px}
+
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;
+  perspective:2200px;background:var(--paper);
+  border:1px solid var(--line2);border-radius:4px;
+  box-shadow:0 30px 80px -30px rgba(26,23,20,.55);min-height:380px}
+.spread .gutter{position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:var(--line2);transform:translateX(-.5px);z-index:2;pointer-events:none}
+
+/* SAME rule both sides — only the mirrored inset shadow differs (geometrically equal) */
+.page{padding:30px 32px;min-width:0;display:flex;flex-direction:column;gap:13px;
+  background:var(--paper)}
+.page.left{box-shadow:inset -14px 0 22px -20px rgba(26,23,20,.35)}
+.page.right{box-shadow:inset 14px 0 22px -20px rgba(26,23,20,.35)}
+.page .p-lean{margin:0 0 2px}
+.page h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;line-height:1.24;
+  color:var(--ink);margin:0;outline:none}
+.page h3:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.page .creator{font-family:var(--sans);font-size:.84rem;color:var(--mut)}
+.page .glance{font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--body)}
+.page .readfull{margin-top:auto;font-family:var(--sans);font-size:.85rem;font-weight:600;
+  color:var(--accent-ink);text-decoration:none}
+.page .readfull:hover{text-decoration:underline}
+.page.sourcing .glance{color:var(--mut);font-style:italic}
+.page.sourcing h3{color:var(--mut);font-weight:600;font-size:1.08rem}
+
+/* the turning sheet rides over the RIGHT page, hinged at the spine */
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;z-index:6;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .52s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--paper);overflow:hidden;border-left:1px solid var(--line2)}
+.leaf .face.back{transform:rotateY(180deg)}
+.leaf.is-turned{transform:rotateY(-180deg)}
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:0 0 40px -8px rgba(26,23,20,.45);opacity:0;transition:opacity .52s}
+.leaf.is-turning::after{opacity:1}
+
+/* flip controls — equal, centered, never wrap (a library has a last page) */
+.spread-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 0}
+.flip-btn{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--accent-ink);
+  background:var(--paper);border:.5px solid var(--line2);border-radius:7px;padding:7px 16px;cursor:pointer}
+.flip-btn:hover:not(:disabled){border-color:var(--accent)}
+.flip-btn:disabled{opacity:.4;cursor:default}
+.flip-btn:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+.spread-count{font-family:var(--sans);font-size:.78rem;color:var(--paper);opacity:.8;
+  min-width:84px;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media (max-width:640px){
+  .spread{grid-template-columns:1fr;max-height:78vh;overflow:auto}
+  .page.left,.page.right{box-shadow:none;border-top:.5px solid var(--line)}
+  .page.left{border-top:0}
+  .spread .gutter{display:none}
+  .leaf{display:none}
+}
+@media (max-width:560px){
+  .plank{gap:10px;padding:26px 14px 0;min-height:216px;overflow-x:auto;
+    scroll-snap-type:x proximity;padding-right:34px}
+  .book{width:90px;height:202px;scroll-snap-align:start}
+  .lib-intro h1{font-size:1.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .book{transform:rotate(0deg)}
+  .book:hover,.book:focus-visible{transform:translateY(-6px)}
+  .book.soon:hover,.book.soon:focus-visible{transform:translateY(-3px)}
+  .spine,.book .b-name{transition:none}
+  .leaf{display:none}
+  .leaf,.spread-sort button{transition:none}
+}
